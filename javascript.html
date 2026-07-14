@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#dde1e9;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    width:100%;
+    margin:auto;
+}
+
+
+fieldset{
+    border:2px solid rgb(44, 83, 202);
+    border-radius:8px;
+    padding:15px;
+}
+
+legend{
+    font-size:13px;
+    font-weight:bold;
+}
+
+
+.general{
+    width:30%;
+}
+
+.contact{
+    width:40%;
+}
+
+.account{
+    width:23%;
+    position:relative;
+}
+
+.bg{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0.75;
+    z-index:-1;
+}
+
+.account fieldset{
+    position:relative;
+}
+
+
+.file-box{
+    display:inline-block;
+    border:1px solid #555;
+    border-radius:4px;
+    padding:3px;
+    margin-left:8px;
+}
+
+table{
+    width:100%;
+}
+
+td{
+    padding:8px 4px;
+    vertical-align:middle;
+    font-size:15px;
+}
+
+label{
+    font-weight:bold;
+}
+
+
+input[type=text],
+input[type=email],
+input[type=password]{
+    width:130px;
+    height:28px;
+    padding:3px;
+}
+
+input[type=text]:focus,
+input[type=email]:focus,
+input[type=password]:focus,
+textarea:focus{
+    background:#d9d9d9;
+    outline:none;
+    border:2px solid royalblue;
+}
+
+input[type=file]{
+    width:140px;
+    font-size:12px;
+    margin-left:6px;
+}
+
+select{
+    height:28px;
+}
+
+textarea{
+    width:170px;
+    height:85px;
+    resize:none;
+    padding:5px;
+}
+
+
+.address-box{
+    border:1px solid gray;
+    border-radius:6px;
+    padding:8px;
+}
+
+
+.register{
+    margin-top:15px;
+    width:90px;
+    height:34px;
+    background:royalblue;
+    color:white;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+.register:hover{
+    background:#244db8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Registration Form</h1>
+<form onsubmit = "return validate(this);">
+
+<div class="container">
+
+
+<fieldset class="general">
+
+<legend>General Information</legend>
+
+<table>
+
+<tr>
+<td><label for="firstname">First Name</label></td>
+<td>:</td>
+<td><input type="text" id="firstname" name="firstname">
+    <span id="firstnameErrMsg"></span>
+</td>
+</tr>
+
+<tr>
+<td><label for="lastname">Last Name</label></td>
+<td>:</td>
+<td><input type="text" id="lastname" name="lastname">
+    <span id="lastnameErrMsg"></span>
+</td>
+</tr>
+
+<tr>
+<td><label for="gender">Gender</label></td>
+<td>:</td>
+<td>
+<input type="radio" name="gender" value="Male" id="Male"> Male
+<input type="radio" name="gender" value="Female" id="Female"> Female
+<span id="genderErrMsg"></span>
+</td>
+</tr>
+
+<tr>
+<td><label for="fathername">Father's Name</label></td>
+<td>:</td>
+<td>
+<input type="text" name="fathername" id="fathername">
+<span id="fnameErrMsg"></span>
+</td>
+<td>
+    <div class="file-box">
+        <input type="file">
+    </div>
+</td>
+</tr>
+
+<tr>
+<td><label for="mothername">Mother's Name</label></td>
+<td>:</td>
+<td><input type="text" name="mothername" id="mothername">
+<span id="mnameErrMsg"></span>
+</td>
+</tr>
+
+<tr>
+<td><label for="bloodgroup">Blood Group</label></td>
+<td>:</td>
+<td>
+<select name="bloodgroup" id="bloodgroup">
+<option></option>    
+<option value="A+">A+</option>
+<option value="A-">A-</option>
+<option value="B+">B+</option>
+<option value="B-">B-</option>
+<option value="AB+">AB+</option>
+<option value="AB-">AB-</option>
+<option value="O+">O+</option>
+<option value="O-">O-</option>
+</select>
+<span id="BGErrMsg"></span>
+</td>
+</tr>
+
+<tr>
+<td><label for="religion">Religion</label></td>
+<td>:</td>
+<td>
+    
+<select name="religion" id="religion">
+<option></option>
+<option value="Islam">Islam</option>
+<option value="Hindu">Hindu</option>
+<option value="Christian">Christian</option>
+<option value="Buddhist">Buddhist</option>
+</select>
+<span id="religionErrMsg"></span>
+</td>
+</tr>
+
+</table>
+
+</fieldset>
+
+
+<fieldset class="contact">
+
+<legend>Contact Information</legend>
+
+<table>
+
+<tr>
+<td><label for="email">Email</label></td>
+<td>:</td>
+<td><input type="email" name="email" id="email">
+<span id="emailErrMsg"></span>
+</td>
+</tr>
+
+<tr>
+<td><label for="phone">Phone/Mobile</label></td>
+<td>:</td>
+<td><input type="text" name="phone" id="phone">
+<span id="phoneErrMsg"></span>
+</td>
+</tr>
+
+<tr>
+<td><label for="website">Website</label></td>
+<td>:</td>
+<td><input type="text" name="website" id="website">
+<span id="websiteErrMsg"></span>
+</td>
+</tr>
+
+<tr>
+
+<td align="top"><label>Address</label></td>
+<td align="top">:</td>
+
+<td>
+
+<fieldset class="address-box">
+
+<legend>Present Address</legend>
+
+<select name="country" id="country">
+<option></option>    
+<option value="bangladesh">Bangladesh</option>
+</select>
+<span id="countryErrMsg"></span>
+
+<select name="state" id="state">
+<option></option>    
+<option value="dhaka">Dhaka</option>
+</select>
+<span id="stateErrMsg"></span>
+
+<br><br>
+
+<textarea placeholder="Road/Street/City"></textarea>
+
+
+<br><br>
+
+<input type="text" placeholder="Post Code">
+
+</fieldset>
+
+</td>
+
+</tr>
+
+</table>
+
+</fieldset>
+
+
+<div class="account">
+    
+
+<fieldset>
+    <img src="Flag-Bangladesh.jpg" class="bg">
+
+<legend>Account Information</legend>
+
+<table>
+
+<tr>
+<td><label for="username">Username</label></td>
+<td>:</td>
+<td><input type="text" name="username" id="username">
+<span id ="unameErrMsg"></span>
+</td>
+</tr>
+
+<tr>
+<td><label for="password">Password</label></td>
+<td>:</td>
+<td><input type="password" name="password" id="password">
+<span id="passwordErrMsg"></span>
+</td>
+</tr>
+
+<tr>
+<td><label for="conpass">Confirm Password</label></td>
+<td>:</td>
+<td><input type="password" name="conpass" id="conpass">
+<span id="conpassErrMsg"></span>
+</td>
+</tr>
+
+</table>
+
+</fieldset>
+
+
+<button class="register">Register</button>
+
+</form>
+</div>
+
+</div>
+<script>
+    function validate(p){
+        const firstname = p.firstname.value;
+        const lastname = p.lastname.value;
+        const gender = p.gender.value;
+        const fathername = p.fathername.value;
+        const mothername = p.mothername.value;
+        const bloodgroup = p.bloodgroup.value;
+        const religion = p.religion.value;
+        const email = p.email.value;
+        const phone = p.phone.value;
+        const website = p.website.value;
+        const country = p.country.value;
+        const state = p.state.value;
+        const username = p.username.value;
+        const password = p.password.value;
+        const conpass = p.conpass.value;
+
+        const firstnameErrMsg = document.getElementById("firstnameErrMsg");
+        const lastnameErrMsg = document.getElementById("lastnameErrMsg");
+        const genderErrMsg = document.getElementById("genderErrMsg");
+        const fathernameErrMsg = document.getElementById("fnameErrMsg");
+        const mothernameErrMsg = document.getElementById("mnameErrMsg");
+        const bgErrMsg = document.getElementById("BGErrMsg");
+        const religionErrMsg = document.getElementById("religionErrMsg");
+        const emailErrMsg = document.getElementById("emailErrMsg");
+        const phoneErrMsg = document.getElementById("phoneErrMsg");
+        const websiteErrMsg= document.getElementById("websiteErrMsg");
+        const countryErrMsg = document.getElementById("countryErrMsg");
+        const stateErrMsg = document.getElementById("stateErrMsg");
+        const usernameErrMsg = document.getElementById("unameErrMsg");
+        const passwordErrMsg = document.getElementById("passwordErrMsg");
+        const conpassErrMsg = document.getElementById("conpassErrMsg");
+
+        firstnameErrMsg.innerHTML = "";
+        lastnameErrMsg.innerHTML = "";
+        genderErrMsg.innerHTML = "";
+        fathernameErrMsg.innerHTML = "";
+        mothernameErrMsg.innerHTML = "";
+        bgErrMsg.innerHTML = "";
+        religionErrMsg.innerHTML = "";
+        emailErrMsg.innerHTML = "";
+        phoneErrMsg.innerHTML = "";
+        websiteErrMsg.innerHTML = "";
+        countryErrMsg.innerHTML = "";
+        stateErrMsg.innerHTML = "";
+        usernameErrMsg.innerHTML = "";
+        passwordErrMsg.innerHTML = "";
+        conpassErrMsg.innerHTML = "";
+
+        let flag = true;
+
+        if(firstname === ""){
+            firstnameErrMsg.innerHTML = "Please fill out your firstname";
+            flag = false;
+        }
+        if(lastname === ""){
+            lastnameErrMsg.innerHTML = "Please fill out your lastname";
+            flag = false;
+        }
+        if(gender === ""){
+            genderErrMsg.innerHTML = "Please fill out Gender";
+            flag = false;
+        }
+        if(fathername === ""){
+            fathernameErrMsg.innerHTML = "Please fill out father's name";
+            flag = false;
+        }
+        if(mothername === ""){
+            mothernameErrMsg.innerHTML = "Please fill out mother's name";
+            flag = false;
+        }
+        if(bloodgroup === ""){
+            bgErrMsg.innerHTML = "Please check any box";
+            flag = false;
+        }
+        if(religion === ""){
+            religionErrMsg.innerHTML = "Please check any box";
+            flag = false;
+        }
+        if(email === ""){
+            emailErrMsg.innerHTML = "Please fill up email";
+            flag = false;
+        }
+        if(phone === ""){
+            phoneErrMsg.innerHTML = "Please fill up phone number";
+            flag = false;
+        }
+        if(website === ""){
+            websiteErrMsg.innerHTML = "Please fill up website";
+            flag = false;
+        }
+        if(country === ""){
+            countryErrMsg.innerHTML = "Please select country";
+            flag = false;
+        }
+        if(state === ""){
+            stateErrMsg.innerHTML = "Please select state";
+            flag = false;
+        }
+        if(username === ""){
+            usernameErrMsg.innerHTML = "Please fill up username";
+            flag = false;
+        }
+        if(password === ""){
+            passwordErrMsg.innerHTML = "Please fill up password";
+            flag = false;
+        }
+        if(conpass === ""){
+            conpassErrMsg.innerHTML = "Please fill up confirm password";
+            flag = false;
+        }
+        
+        return flag;
+    }
+</script>    
+
+</body>
+</html>
